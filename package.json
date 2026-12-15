@@ -1,0 +1,10 @@
+{
+  "name": "brasa-sur-demo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const m={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json'};http.createServer((req,res)=>{const u=decodeURIComponent((req.url||'/').split('?')[0]);let p=path.join(process.cwd(),u==='/'?'index.html':u);if(!p.startsWith(process.cwd())){res.writeHead(403);return res.end();}if(!fs.existsSync(p)||fs.statSync(p).isDirectory()){const alt=p+'.html';if(fs.existsSync(alt)&&fs.statSync(alt).isFile())p=alt;else{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});return fs.createReadStream(path.join(process.cwd(),'404.html')).pipe(res);}}const ext=path.extname(p);res.writeHead(200,{'Content-Type':m[ext]||'application/octet-stream'});fs.createReadStream(p).pipe(res);}).listen(3000,'0.0.0.0',()=>console.log('Brasa Sur static server on 3000'));\"",
+    "build": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist',{recursive:true});['index.html','privacidad.html','404.html','_headers','DESIGN.md'].forEach(f=>fs.copyFileSync(f,'dist/'+f));['css','js','img'].forEach(d=>fs.cpSync(d,'dist/'+d,{recursive:true}));console.log('Static dist ready');\"",
+    "lint": "node --check js/main.js"
+  }
+}
