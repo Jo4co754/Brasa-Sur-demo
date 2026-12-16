@@ -1,6 +1,6 @@
 {
   "name": "Brasa Sur — Cocina a las brasas (DEMO)",
-  "description": "Sitio web editorial ficticio para Brasa Sur, restaurante de cocina a las brasas en Punta Carretas, Montevideo.",
+  "description": "Fictitious editorial website for Brasa Sur, an open-fire restaurant in Punta Carretas, Montevideo.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

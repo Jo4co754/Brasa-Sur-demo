@@ -428,7 +428,7 @@ a {
   text-wrap: balance;
 }
 
-/* --- 1. Portada Inmersiva --- */
+/* --- 1. Immersive Hero --- */
 .hero {
   position: relative;
   display: flex;
@@ -537,7 +537,7 @@ a {
   color: var(--text-muted);
 }
 
-/* --- 2. El Fuego --- */
+/* --- 2. The Fire --- */
 .fuego-stage {
   display: grid;
   grid-template-columns: 1fr;
@@ -629,7 +629,7 @@ a {
   display: none;
 }
 
-/* --- 3. Carta --- */
+/* --- 3. Menu --- */
 .carta-header {
   display: flex;
   flex-direction: column;
@@ -779,7 +779,7 @@ a {
   white-space: nowrap;
 }
 
-/* --- 4. Galería Horizontal --- */
+/* --- 4. Horizontal Gallery --- */
 .section-galeria {
   overflow: hidden;
 }
@@ -876,7 +876,7 @@ a {
   scroll-snap-type: x proximity;
 }
 
-/* --- 5. Reservas --- */
+/* --- 5. Reservations --- */
 .reservas-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1039,7 +1039,7 @@ a {
   gap: 0.75rem;
 }
 
-/* --- 6. Visítanos --- */
+/* --- 6. Visit Us --- */
 .visitanos-grid {
   display: grid;
   grid-template-columns: 1fr;

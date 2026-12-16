@@ -1,54 +1,54 @@
 # DESIGN.md — Brasa Sur (Montevideo)
 
-## 1. Concepto Editorial
-Brasa Sur es una parrilla nocturna de autor en Punta Carretas, Montevideo. El sitio evita la estética de catálogo o plantilla genérica para comportarse como una carta impresa en papel mineral oscuro bajo luz lateral de fogón: tipografía con nervio literario, fotografía gastronómica de bajo perfil lumínico, retícula asimétrica con líneas divisorias de un píxel y mucho silencio visual alrededor del fuego y la comida.
+## 1. Editorial Concept
+Brasa Sur is a chef-driven night-time grill in Punta Carretas, Montevideo. The site avoids the look of a catalogue or generic template and instead behaves like a menu printed on dark mineral paper under the side light of an open fire: typography with a literary edge, low-key food photography, an asymmetric grid with one-pixel dividing lines, and plenty of visual silence around the fire and the food.
 
-**Nota de alcance (DEMO):** Todos los textos, horarios, precios en pesos uruguayos ($U), dirección y teléfono de WhatsApp (`598XXXXXXXX`) son ficticios. El sitio incluye `noindex` y aviso explícito de demostración.
+**Scope note (DEMO):** All copy, opening hours, prices in Uruguayan pesos ($U), the address and the WhatsApp phone number (`598XXXXXXXX`) are fictitious. The site includes `noindex` and an explicit demo notice. The site copy itself is in Spanish on purpose, since the intended audience is in Uruguay.
 
 ---
 
-## 2. Paleta de Color (Regla 60 / 30 / 10)
+## 2. Color Palette (60 / 30 / 10 Rule)
 
-| Rol | Token CSS | Hex | Uso |
+| Role | CSS token | Hex | Usage |
 | :--- | :--- | :--- | :--- |
-| Fondo principal (60%) | `--bg-canvas` | `#11100F` | Lienzo nocturno carbón profundo |
-| Superficie elevada (30%) | `--bg-surface` | `#1A1816` | Paneles, campos de formulario, tarjetas |
-| Superficie secundaria | `--bg-elevated` | `#23201D` | Estados hover, pestañas activas |
-| Texto principal | `--text-primary` | `#F2ECE1` | Hueso cálido (contraste ~15.8:1 sobre `#11100F`) |
-| Texto secundario | `--text-muted` | `#B8AFA2` | Ceniza clara (contraste ~8.6:1 sobre `#11100F`) |
-| Divisores | `--border-hairline` | `rgba(242, 236, 225, 0.14)` | Líneas editoriales 1px |
-| Acento brasa (10%) | `--accent-ember` | `#E26D47` | CTA primario con texto `#11100F` (contraste ~5.57:1) |
-| Acento hover | `--accent-ember-hover` | `#EC7D59` | Estado hover / foco intenso |
-| Acento tipográfico | `--accent-text` | `#EB7A54` | Detalles y subrayados sobre `#11100F` (~6.4:1) |
-| Error accesible | `--color-error` | `#F28B82` | Mensajes de validación sobre fondo oscuro (~7.5:1) |
+| Main background (60%) | `--bg-canvas` | `#11100F` | Deep charcoal night canvas |
+| Elevated surface (30%) | `--bg-surface` | `#1A1816` | Panels, form fields, cards |
+| Secondary surface | `--bg-elevated` | `#23201D` | Hover states, active tabs |
+| Primary text | `--text-primary` | `#F2ECE1` | Warm bone (contrast ~15.8:1 on `#11100F`) |
+| Secondary text | `--text-muted` | `#B8AFA2` | Light ash (contrast ~8.6:1 on `#11100F`) |
+| Dividers | `--border-hairline` | `rgba(242, 236, 225, 0.14)` | 1px editorial lines |
+| Ember accent (10%) | `--accent-ember` | `#E26D47` | Primary CTA with `#11100F` text (contrast ~5.57:1) |
+| Hover accent | `--accent-ember-hover` | `#EC7D59` | Hover / strong focus state |
+| Typographic accent | `--accent-text` | `#EB7A54` | Details and underlines on `#11100F` (~6.4:1) |
+| Accessible error | `--color-error` | `#F28B82` | Validation messages on a dark background (~7.5:1) |
 
 ---
 
-## 3. Tipografía (2 familias de Google Fonts)
+## 3. Typography (2 Google Fonts families)
 
-1. **Display Editorial:** `Cormorant Garamond` (pesos `500`, `600`, `500 italic`).
-   - Se utiliza en `h1`, títulos de sección, numerales del recorrido del fuego y citas editoriales.
-   - `text-wrap: balance` en encabezados para evitar líneas huérfanas.
-2. **Cuerpo e Interfaz:** `Plus Jakarta Sans` (pesos `400`, `500`, `600`).
-   - Cuerpo base `16px` (`line-height: 1.6`, medida máxima `62ch`).
-   - `font-variant-numeric: tabular-nums` obligatorio en precios, horarios y numeración.
-
----
-
-## 4. Retícula, Espaciado y Accesibilidad
-- **Contenedor:** Ancho máximo `1280px`, margen lateral adaptable (`clamp(1.25rem, 4vw, 3.5rem)`).
-- **Ritmo:** Secciones separadas por `clamp(4.5rem, 8vw, 7.5rem)` y divisores de `1px`.
-- **Asimetría:** Grillas `7fr / 5fr` en portada y `5fr / 7fr` en reservas y ubicación; se prohíben filas simétricas de tres tarjetas idénticas.
-- **Accesibilidad WCAG AA:**
-  - Objetivos táctiles mínimos de `44px × 44px` en todos los botones, pestañas, enlaces de navegación y controles de formulario.
-  - Foco visible (`2px solid #E26D47`, `outline-offset: 3px`) en navegación por teclado.
-  - Sin JavaScript (`.no-js`): todo el contenido, las tres etapas del fuego, todas las categorías de la carta y las imágenes permanecen visibles y navegables.
+1. **Editorial display:** `Cormorant Garamond` (weights `500`, `600`, `500 italic`).
+   - Used for `h1`, section titles, the numerals of the fire sequence and editorial quotes.
+   - `text-wrap: balance` on headings to avoid orphaned lines.
+2. **Body and interface:** `Plus Jakarta Sans` (weights `400`, `500`, `600`).
+   - Base body size `16px` (`line-height: 1.6`, maximum measure `62ch`).
+   - `font-variant-numeric: tabular-nums` is mandatory for prices, opening hours and numbering.
 
 ---
 
-## 5. Coreografía de Movimiento (GSAP + ScrollTrigger 3.12.5)
-- **Propiedades animadas:** Exclusivamente `transform`, `opacity` y `clip-path` (compositor GPU, sin reflow).
-- **Portada:** Paralaje opuesto sutil entre el lecho de brasas (desciende) y el plato principal (asciende) vinculado al scroll.
-- **El fuego (desktop >= 900px):** Escena fijada (`pin: true`) que revela los pasos `01 Leña -> 02 Brasa -> 03 Mesa`. En móvil se desactiva el pin para no secuestrar el scroll.
-- **Galería:** Loop horizontal continuo e infinito con arrastre táctil/puntero (`pointer events`) y botón explícito de pausa/reanudación.
-- **Movimiento reducido (`prefers-reduced-motion: reduce`):** Desactiva paralajes, pins, revelados diferidos y auto-desplazamiento del loop.
+## 4. Grid, Spacing and Accessibility
+- **Container:** Maximum width `1280px`, fluid side margin (`clamp(1.25rem, 4vw, 3.5rem)`).
+- **Rhythm:** Sections separated by `clamp(4.5rem, 8vw, 7.5rem)` and `1px` dividers.
+- **Asymmetry:** `7fr / 5fr` grids on the home page and `5fr / 7fr` in reservations and location; symmetric rows of three identical cards are not allowed.
+- **WCAG AA accessibility:**
+  - Minimum touch targets of `44px × 44px` on all buttons, tabs, navigation links and form controls.
+  - Visible focus (`2px solid #E26D47`, `outline-offset: 3px`) during keyboard navigation.
+  - Without JavaScript (`.no-js`): all content, the three stages of the fire, all menu categories and the images remain visible and navigable.
+
+---
+
+## 5. Motion Choreography (GSAP + ScrollTrigger 3.12.5)
+- **Animated properties:** Exclusively `transform`, `opacity` and `clip-path` (GPU compositor, no reflow).
+- **Home page:** Subtle opposing parallax between the bed of embers (moves down) and the main dish (moves up), tied to scroll.
+- **The fire (desktop >= 900px):** A pinned scene (`pin: true`) that reveals the steps `01 Leña -> 02 Brasa -> 03 Mesa` (Firewood -> Embers -> Table). On mobile the pin is disabled so it does not hijack scrolling.
+- **Gallery:** Continuous, infinite horizontal loop with touch/pointer dragging (`pointer events`) and an explicit pause/resume button.
+- **Reduced motion (`prefers-reduced-motion: reduce`):** Disables parallax, pins, deferred reveals and the loop's auto-scroll.
