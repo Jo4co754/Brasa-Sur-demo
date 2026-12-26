@@ -1,5 +1,2 @@
-# Sitio estático: apunta a la subcarpeta donde vive index.html.
-# Tiene prioridad sobre los ajustes del panel de Netlify.
 [build]
-  publish = "Brasa-Sur-demo"
-  command = "echo 'Sitio estatico: no hace falta compilar'"
+  publish = "."
